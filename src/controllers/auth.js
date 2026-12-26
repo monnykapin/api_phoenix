@@ -25,7 +25,8 @@ const register = asyncWrapper(async (req, res, next) => {
     return next(createCustomError("Email already exists", 400));
   }
 
-  const user = await User.create({ ...req.body });
+  // Only these fields: role and balance must never come from the request
+  const user = await User.create({ name, email, password });
   const accessToken = user.createJWT();
   const refreshToken = user.createRefreshToken();
 

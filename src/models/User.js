@@ -34,7 +34,7 @@ const UserSchema = new mongoose.Schema({
   role: {
     type: String,
     enum: {
-      values: ["Admin", "normal"],
+      values: ["Admin", "media", "normal"],
       message: "{VALUE} is not a valid role",
     },
     default: "normal",

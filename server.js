@@ -26,6 +26,7 @@ const transactions = require("./src/routes/transaction");
 const guests = require("./src/routes/guest");
 const rentals = require("./src/routes/rental");
 const rooms = require("./src/routes/room");
+const posters = require("./src/routes/poster");
 const { startRentalStatusCron } = require("./src/jobs/rental-status");
 const { version: appVersion } = require("./package.json");
 
@@ -95,6 +96,7 @@ app.use("/api/v1/transactions", authentication, transactions);
 app.use("/api/v1/guests", authentication, guests);
 app.use("/api/v1/rentals", authentication, rentals);
 app.use("/api/v1/rooms", authentication, rooms);
+app.use("/api/v1/posters", authentication, posters);
 
 //error handler
 app.use(notFound);
