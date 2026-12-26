@@ -96,6 +96,35 @@ npm run docker:prod
 | Projects       | `/api/v1/projects`    | Yes (JWT)      |
 | Assets         | `/api/v1/assets`      | Yes (JWT)      |
 | Transactions   | `/api/v1/transactions`| Yes (JWT)      |
+| Posters        | `/api/v1/posters`     | Yes (JWT, role `Admin` or `media`) |
+
+## Poster scanner
+
+Downloads posters and fanart, writes Plex `.nfo` files and renames videos for
+movie folders (named like `ADN-735`) under `MEDIA_ROOT`.
+
+**Setup**
+
+- Local: set `MEDIA_ROOT=/path/to/movies` in `src/config/.env`.
+- Docker: set `MEDIA_HOST_PATH=/path/to/movies` in the shell or in a `.env` file
+  next to `docker-compose.yml`. The container runs as uid 1001, which needs
+  write access to that folder.
+
+Users get access through their `role` (`Admin` or `media`), set in the database.
+
+**Endpoints** (paths are relative to `MEDIA_ROOT`)
+
+| Method and path              | Purpose |
+| ---------------------------- | ------- |
+| `GET /browse?path=`          | List subfolders |
+| `POST /scan`                 | Start a scan. Body: `directory`, `createNfo`, `updateNfo`, `rename`, `preview` |
+| `GET /scan?since=0`          | Status and log lines. Pass the returned `next` as `since` |
+| `POST /scan/stop`            | Stop the running scan |
+
+`preview` is on unless the body sends `"preview": false`. It only affects
+renaming: posters and `.nfo` files are still written. Renames are recorded in
+`MEDIA_ROOT/.rename-log.tsv` (old path, tab, new path). One scan runs at a time,
+and its log is kept in memory until the next scan or a restart.
 
 ## Available Scripts
 

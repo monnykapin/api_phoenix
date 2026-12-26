@@ -25,6 +25,10 @@ services:
       - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
       - JWT_REFRESH_LIFETIME=${JWT_REFRESH_LIFETIME}
 
+      # Poster scanner: off unless MEDIA_HOST_PATH is set
+      - MEDIA_ROOT=${MEDIA_HOST_PATH:+/media}
+    volumes:
+      - ${MEDIA_HOST_PATH:-media}:/media
     env_file:
       - ./src/config/.env
     networks:
@@ -47,3 +51,6 @@ services:
 networks:
   phoenix-network:
     driver: bridge
+
+volumes:
+  media:
