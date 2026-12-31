@@ -1,0 +1,28 @@
+name: Health Monitor
+
+# Polls the public /healthz endpoint of api_phoenix. A failed run makes GitHub
+# send the standard "workflow failed" notification to repo watchers/owner.
+# Requires the repository variable HEALTHCHECK_URL (e.g. https://<host>/healthz).
+# If the variable is not set the job is skipped.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{ vars.HEALTHCHECK_URL != '' }}
+    steps:
+      - name: Check /healthz
+        env:
+          URL: ${{ vars.HEALTHCHECK_URL }}
+        run: |
+          curl --fail --silent --show-error \
+            --retry 3 --retry-delay 10 --retry-all-errors \
+            --max-time 15 "$URL"
