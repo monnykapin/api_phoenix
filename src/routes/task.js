@@ -11,7 +11,8 @@ const {
 } = require("../controllers/task");
 
 router.route("/").get(getAllItems).post(createTask);
-router.route("/:id").get(getTask).delete(deleteTask).patch(updateTask);
+// "/bulk" must be registered before "/:id" or the param route shadows it.
 router.route("/bulk").post(createTaskBulk);
+router.route("/:id").get(getTask).delete(deleteTask).patch(updateTask);
 
 module.exports = router;
