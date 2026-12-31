@@ -86,6 +86,8 @@ GITHUB_CLIENT_ID=your_github_client_id
 GITHUB_CLIENT_SECRET=your_github_client_secret
 GITHUB_CALLBACK_URL=your_callback_url
 SESSION_SECRET=your_session_secret
+REFRESH_TOKEN_SECRET=your_refresh_token_secret
+REFRESH_TOKEN_LIFETIME=7d
 ```
 
 ## Useful Commands
